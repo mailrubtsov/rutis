@@ -138,13 +138,3 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }
   }
 }
-
-// Replay the embedded details when their illustration comes back into view.
-if ('IntersectionObserver' in window) {
-  const artworkObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.classList.toggle('art-playing', entry.intersectionRatio >= 0.2);
-    }
-  }, {threshold: [0, 0.2]});
-  document.querySelectorAll('.moving-art').forEach(art => artworkObserver.observe(art));
-}
