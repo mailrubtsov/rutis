@@ -84,3 +84,44 @@ html:has(dialog[open]) { overflow: hidden; }
   .n17-188 .n14-65 { height: auto; flex: 1; }
   .n17-188 > .row > .column { height: 100%; }
 }
+
+/* Motion tokens adapted from the navigation, CTA and review controls on Outline. */
+:root {
+  --motion-feedback: 200ms;
+  --motion-surface: 250ms;
+  --motion-illustration: 300ms;
+  --motion-settle: cubic-bezier(.23, 1, .32, 1);
+  --motion-offset: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main-navigation a { transition: color var(--motion-feedback) ease; }
+  a.cta {
+    transition: filter var(--motion-surface) ease,
+                box-shadow var(--motion-illustration) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #main-navigation a:hover { color: var(--accent); }
+    a.cta:hover { box-shadow: 0 3px 9px #29145424; }
+  }
+  a.cta:active { filter: brightness(.87); }
+  dialog[open] { animation: surface-in var(--motion-surface) var(--motion-settle); }
+  dialog[open]::backdrop { animation: backdrop-in var(--motion-feedback) ease; }
+  @media (max-width: 999px) {
+    #main-navigation.open { animation: surface-in var(--motion-feedback) var(--motion-settle); }
+  }
+  .chart-enter { animation: chart-in var(--motion-illustration) var(--motion-settle); }
+}
+
+@keyframes surface-in {
+  from { opacity: .65; translate: 0 var(--motion-offset); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes chart-in {
+  from { opacity: .65; clip-path: inset(0 65% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}

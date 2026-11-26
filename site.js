@@ -86,3 +86,15 @@ document.addEventListener('click', event => {
         event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close();
   }
 });
+
+// The graph is visible by default. Only its line draws on first entry.
+const chartLine = document.querySelector('.n15-154');
+if (chartLine && 'IntersectionObserver' in window &&
+    matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const chartObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    chartLine.classList.add('chart-enter');
+    chartObserver.disconnect();
+  }, { threshold: 0.35 });
+  chartObserver.observe(chartLine);
+}
