@@ -87,14 +87,55 @@ document.addEventListener('click', event => {
   }
 });
 
-// The graph is visible by default. Only its line draws on first entry.
-const chartLine = document.querySelector('.n15-154');
-if (chartLine && 'IntersectionObserver' in window &&
-    matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const chartObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    chartLine.classList.add('chart-enter');
-    chartObserver.disconnect();
-  }, { threshold: 0.35 });
-  chartObserver.observe(chartLine);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Keep native disclosure semantics and keyboard activation. Measure each answer
+// at its current width so that wrapping and rapid reversals use the right height.
+for (const item of document.querySelectorAll('.faq-item')) {
+  const summary = item.querySelector('summary');
+  let animation;
+  let expanding;
+  const finish = () => {
+    if (!animation) return;
+    item.open = expanding;
+    animation.cancel();
+    animation = null;
+    item.classList.remove('faq-moving');
+  };
+  reducedMotion.addEventListener('change', finish);
+  summary.addEventListener('click', event => {
+    if (reducedMotion.matches || !item.animate) return;
+    event.preventDefault();
+    expanding = animation ? !expanding : !item.open;
+    const start = item.getBoundingClientRect().height;
+    animation?.cancel();
+    item.open = expanding;
+    const end = item.getBoundingClientRect().height;
+    item.open = true;
+    item.classList.add('faq-moving');
+    animation = item.animate([{height: start + 'px'}, {height: end + 'px'}],
+      {duration: 240, easing: 'cubic-bezier(.23,1,.32,1)'});
+    animation.onfinish = finish;
+  });
+}
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const entrances = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add(entrances.get(entry.target));
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.12});
+  for (const [selector, effect] of [
+    ['.n15-154', 'chart-enter'],
+    ['.n4-46, .n27-341', 'illustration-enter'],
+    ['section.section:not(#home) > :first-child', 'block-enter']
+  ]) {
+    for (const element of document.querySelectorAll(selector)) {
+      entrances.set(element, effect);
+      observer.observe(element);
+    }
+  }
 }

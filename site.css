@@ -125,3 +125,22 @@ html:has(dialog[open]) { overflow: hidden; }
   from { opacity: .65; clip-path: inset(0 65% 0 0); }
   to { opacity: 1; clip-path: inset(0); }
 }
+
+.faq-moving { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .illustration-enter { animation: illustration-in 620ms var(--motion-settle); }
+  .block-enter { animation: block-in 360ms var(--motion-settle); }
+  .n4-23 .n3-8 { transition: translate var(--motion-feedback) var(--motion-settle); }
+  @media (hover: hover) and (pointer: fine) {
+    .n4-23:hover .n3-8 { translate: 3px 0; }
+  }
+  .n4-23:focus-visible .n3-8 { translate: 3px 0; }
+}
+@keyframes illustration-in {
+  from { translate: 0 10px; scale: .986; opacity: .82; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes block-in {
+  from { translate: 0 8px; opacity: .72; }
+  to { translate: 0 0; opacity: 1; }
+}
