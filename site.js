@@ -130,7 +130,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }, {threshold: 0.12});
   for (const [selector, effect] of [
     ['.n15-154', 'chart-enter'],
-    ['.n4-46, .n27-341', 'illustration-enter'],
     ['section.section:not(#home) > :first-child', 'block-enter']
   ]) {
     for (const element of document.querySelectorAll(selector)) {
@@ -138,4 +137,14 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.observe(element);
     }
   }
+}
+
+// Replay the embedded details when their illustration comes back into view.
+if ('IntersectionObserver' in window) {
+  const artworkObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('art-playing', entry.intersectionRatio >= 0.2);
+    }
+  }, {threshold: [0, 0.2]});
+  document.querySelectorAll('.moving-art').forEach(art => artworkObserver.observe(art));
 }
