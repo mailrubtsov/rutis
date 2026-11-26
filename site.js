@@ -66,7 +66,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     const page = show(true);
     const attribute = control.hasAttribute('data-step') ? 'data-step' : 'data-slide';
     page.querySelector('[' + attribute + '="' + control.getAttribute(attribute) + '"]').focus({ preventScroll: true });
-    if (compactLayout.matches) page.scrollIntoView({block: 'start', behavior:'instant'});
+    if (compactLayout.matches && event.detail > 0) page.scrollIntoView({block: 'start', behavior:'instant'});
   });
   compactLayout.addEventListener('change', () => {
     if (isCase && !compactLayout.matches) index -= index % 2;
