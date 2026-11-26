@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mailrubtsov.github.io/rutis/sitemap.xml
